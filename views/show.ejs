@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Users</title>
+    <link rel="stylesheet" href="./show.css" />
+  </head>
+  <body>
+    <a href="/" class="back-btn" id="sticky-button">⬅ Back to Home</a>
+    <form method="get" action="/user/new">
+      <button>New user</button>
+    </form>
+    <h2>All Users Data</h2>
+    <div class="table-container">
+      <table>
+        <tr>
+          <th>NO</th>
+          <th>ID</th>
+          <th>EMAIL</th>
+          <th>USER_NAME</th>
+          <th colspan="2">Action</th>
+        </tr>
+        <% let index=1 %> <% for(user of result){ %>
+        <tr>
+          <td><%= index %></td>
+          <td><%= user.id %></td>
+          <td><%= user.email %></td>
+          <td><%=user.username %></td>
+          <td>
+            <form method="get" action="/user/<%= user.id%>/edit">
+              <button>Edit</button>
+            </form>
+          </td>
+          <td>
+            <form method="get" action="/user/<%= user.id%>/delete">
+              <button>Delete</button>
+            </form>
+          </td>
+        </tr>
+        <% index++ %> <% } %>
+      </table>
+    </div>
+    <br />
+  </body>
+</html>

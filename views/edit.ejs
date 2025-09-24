@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit UserName</title>
+    <link rel="stylesheet" href="/edit.css" />
+  </head>
+  <body>
+    <div class="card">
+      <h2>✏️ Edit User</h2>
+      <p>Editing: <strong><%= user.email %></strong></p>
+
+      <h4><%= user.password %></h4>
+
+      <form method="post" action="/user/<%= user.id %>?_method=PATCH">
+        <textarea name="username"><%= user.username %></textarea>
+        <input
+          type="password"
+          name="password"
+          placeholder="Enter password"
+          required
+        />
+        <button type="submit">Update</button>
+      </form>
+      <a href="/user" class="back-btn">⬅ Back to All Users</a>
+    </div>
+  </body>
+</html>
+
+<!--
+1 It forces the user to fill in the field before submitting the form.
+
+ 2If the user clicks Submit without entering a password, the browser will automatically show a validation message like:
+    “Please fill out this field.”
+
+3 This happens before the form is sent to the server (client-side validation).
+-->
