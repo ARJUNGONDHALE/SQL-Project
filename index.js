@@ -136,6 +136,25 @@ app.delete("/user/:id", (req, res) => {
     }
   });
 });
+
+app.get("/user/new", (req, res) => {
+  res.render("new.ejs");
+});
+app.post("/user/new", (req, res) => {
+  let { password, username, email } = req.body;
+  let id = uuidv4();
+  let data = [id, username, email, password];
+
+  let q = `INSERT INTO user (id,username,email,password ) VALUES (?,?,?,?)`;
+  connection.query(q, data, (err, result) => {
+    if (err) {
+      console.error("Error fetching databases:", err);
+      return;
+    }
+    //console.log("Databse:", result);
+    res.redirect("/user");
+  });
+});
 app.listen("8080", () => {
   console.log("App is listen port 8080");
 });

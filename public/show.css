@@ -62,7 +62,6 @@ button:hover {
 .back-btn {
   display: block;
   width: fit-content;
-  margin: 20px auto;
   background: #27ae60;
   padding: 10px 20px;
   border-radius: 8px;
@@ -80,4 +79,14 @@ button:hover {
   top: 90%; /* Adjust this value to control how far from the top it sticks */
   left: 60%;
   z-index: 1000; /* Ensure it appears above other elements */
+}
+#sticky-button2 {
+  position: sticky;
+  top: 90%;
+  /* Adjust this value to control how far from the top it sticks */
+  left: 32%;
+  z-index: 1000; /* Ensure it appears above other elements */
+}
+.big {
+  font-size: 1.1rem;
 }
