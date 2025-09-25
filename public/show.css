@@ -78,7 +78,7 @@ button:hover {
   position: sticky;
   top: 90%; /* Adjust this value to control how far from the top it sticks */
   left: 60%;
-  z-index: 1000; /* Ensure it appears above other elements */
+  z-index: 10001; /* Ensure it appears above other elements */
 }
 #sticky-button2 {
   position: sticky;
