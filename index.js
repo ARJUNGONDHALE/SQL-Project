@@ -17,7 +17,7 @@ const connection = mysql.createConnection({
   host: "localhost",
   user: "root",
   database: "delta_app",
-  password: "arjun_45",
+  password: "Arjun_45",
 });
 
 let randomUser = () => {
@@ -28,6 +28,8 @@ let randomUser = () => {
     faker.internet.password(),
   ];
 };
+
+
 
 // Home Route
 app.get("/", (req, res) => {
@@ -160,12 +162,13 @@ app.listen("8080", () => {
 });
 
 // Adding new data to Arrey And Send this Arrey To Database
+ 
+
+//Inserting New Data
 // let data = [];
 // for (i = 1; i <= 100; i++) {
 //   data.push(randomUser());
 // }
-
-//Inserting New Data
 // let q = "INSERT INTO user (id,username,email,password) VALUES ?";
 
 // connection.query(q, [data], (err, result) => {
@@ -175,5 +178,4 @@ app.listen("8080", () => {
 //   }
 //   console.log("Databases:", result);
 // });
-// //
 // connection.end();
